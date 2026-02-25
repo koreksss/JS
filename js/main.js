@@ -1,4 +1,4 @@
-import { loadTasks, saveTasks, loadFilter, saveFilter } from "./storage.js";   
+import { loadTasks, saveTasks, loadFilter, saveFilter } from "./storage.js";    //все импорты
 import {
     initializeTasks,
     getTasks,
@@ -15,7 +15,7 @@ import {
     deleteTaskOnServer,
 } from "./api.js"
 
-let currentFilter = loadFilter();
+let currentFilter = loadFilter();      // загрузка сохраненного фильтра
 
 const taskForm = document.getElementById("taskForm");
 const taskInput = document.getElementById("taskInput");
@@ -28,7 +28,7 @@ const clearCompletedBtn = document.getElementById("clearCompleted");
 initializeTasks(loadTasks());
 renderTasks();
 
-taskList.addEventListener("change", (e) => {
+taskList.addEventListener("change", (e) => {          //полный цикл обработки изменения статуса задачи
     if (e.target.type !== "checkbox") return;
     const li = e.target.closest("li");
     if (!li) return;
@@ -44,7 +44,7 @@ taskList.addEventListener("change", (e) => {
     saveAndRender();
 });
 
-taskList.addEventListener("click", (e) => {
+taskList.addEventListener("click", (e) => {          //обработчик событий по клику кнопки удаления
     if (!e.target.closest(".delete-btn")) return;
     const li = e.target.closest("li");
     if (!li) return;
@@ -78,7 +78,7 @@ taskForm.addEventListener("submit", async (e) => {
     saveAndRender();
 });
 
-filtersContainer.addEventListener("click", (e) => {
+filtersContainer.addEventListener("click", (e) => {               //обработчик клика по кнопкам фильтра
     if (!e.target.dataset.filter) return;
     currentFilter = e.target.dataset.filter;
     saveFilter(currentFilter);
@@ -89,7 +89,7 @@ filtersContainer.addEventListener("click", (e) => {
     renderTasks();
 });
 
-loadSamplesBtn.addEventListener("click", async () => {
+loadSamplesBtn.addEventListener("click", async () => {           //обработчик событий для кнопки «Загрузить с сервера»
     loadSamplesBtn.disabled = true;
     loadSamplesBtn.innerHTML = `<i class="fas fa-spinner fa-spin"></i> Загрузка...`;
 
@@ -129,7 +129,7 @@ loadSamplesBtn.addEventListener("click", async () => {
     }
 });
 
-clearCompletedBtn.addEventListener("click", () => {
+clearCompletedBtn.addEventListener("click", () => {        //обработчик событий для кнопки очистки всех задач
     if (confirm("Очистить выполненные?")) {
         clearCompleted();
         saveAndRender();
@@ -195,7 +195,7 @@ function renderTasks() {
     stats.textContent = `${all.length} задач, ${done} выполнено`;
 }
 
-function startPriorityEdit(task, li, taskTextElement) {
+function startPriorityEdit(task, li, taskTextElement) {          //смена приоритета у задачи
 
     const wrapper = taskTextElement.parentElement;
     
